@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Western Services - Price List</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rye&family=Merriweather:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Merriweather', serif;
+            background: linear-gradient(135deg, #8b7355 0%, #5d4e37 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(90deg, rgba(139, 115, 85, 0.1) 0px, transparent 1px, transparent 40px, rgba(139, 115, 85, 0.1) 41px),
+                repeating-linear-gradient(0deg, rgba(139, 115, 85, 0.1) 0px, transparent 1px, transparent 40px, rgba(139, 115, 85, 0.1) 41px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #f4e8d8;
+            border-radius: 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            position: relative;
+            border: 8px solid #5d4e37;
+        }
+        
+        .corner-decoration {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 3px solid #8b4513;
+        }
+        
+        .corner-decoration.top-left {
+            top: 15px;
+            left: 15px;
+            border-right: none;
+            border-bottom: none;
+        }
+        
+        .corner-decoration.top-right {
+            top: 15px;
+            right: 15px;
+            border-left: none;
+            border-bottom: none;
+        }
+        
+        .corner-decoration.bottom-left {
+            bottom: 15px;
+            left: 15px;
+            border-right: none;
+            border-top: none;
+        }
+        
+        .corner-decoration.bottom-right {
+            bottom: 15px;
+            right: 15px;
+            border-left: none;
+            border-top: none;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #8b4513 0%, #654321 100%);
+            color: #f4e8d8;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            border-bottom: 5px solid #d4a574;
+        }
+        
+        .header::after {
+            content: '★';
+            position: absolute;
+            font-size: 3em;
+            color: #d4a574;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .header h1 {
+            font-family: 'Rye', cursive;
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            letter-spacing: 3px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+        
+        .content {
+            padding: 60px 50px;
+            position: relative;
+        }
+        
+        .service-section {
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .section-header::before,
+        .section-header::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #8b4513, transparent);
+        }
+        
+        .section-title {
+            font-family: 'Rye', cursive;
+            font-size: 1.8em;
+            color: #654321;
+            padding: 0 20px;
+            text-align: center;
+            white-space: nowrap;
+        }
+        
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid #d4a574;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .service-item::before {
+            content: '◆';
+            position: absolute;
+            left: 5px;
+            color: #8b4513;
+            font-size: 0.8em;
+        }
+        
+        .service-item:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateX(10px);
+            box-shadow: -5px 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .service-description {
+            flex: 1;
+            padding-left: 15px;
+        }
+        
+        .spanish {
+            font-size: 1.15em;
+            color: #2c1810;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .english {
+            font-size: 0.9em;
+            color: #6b4423;
+            font-style: italic;
+        }
+        
+        .price {
+            font-family: 'Rye', cursive;
+            font-size: 1.6em;
+            color: #8b4513;
+            font-weight: 700;
+            margin-left: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            white-space: nowrap;
+        }
+        
+        .divider {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #8b4513, #d4a574, #8b4513, transparent);
+            margin: 40px 0;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #654321 0%, #8b4513 100%);
+            padding: 40px;
+            text-align: center;
+            color: #f4e8d8;
+            border-top: 5px solid #d4a574;
+        }
+        
+        .footer-content {
+            font-size: 1em;
+            line-height: 1.8;
+        }
+        
+        .footer-content strong {
+            color: #d4a574;
+        }
+        
+        .footer-note {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(244, 232, 216, 0.3);
+            font-size: 0.85em;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 40px 25px;
+            }
+            
+            .service-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .price {
+                margin-left: 15px;
+                margin-top: 10px;
+            }
+            
+            .section-title {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="corner-decoration top-left"></div>
+        <div class="corner-decoration top-right"></div>
+        <div class="corner-decoration bottom-left"></div>
+        <div class="corner-decoration bottom-right"></div>
+        
+        <div class="header">
+            <h1>BECERRO WESTERN BOOTS</h1>
+            <p>Lista de Servicios | Services Price List</p>
+        </div>
+        
+        <div class="content">
+            <div class="service-section">
+                <div class="section-header">
+                    <h2 class="section-title">SERVICIO DE TEXANA</h2>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-description">
+                        <div class="spanish">Limpieza</div>
+                        <div class="english">Cleaning</div>
+                    </div>
+                    <div class="price">$30</div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-description">
+                        <div class="spanish">Limpieza y Hormada</div>
+                        <div class="english">Cleaning & Shaping</div>
+                    </div>
+                    <div class="price">$40</div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-description">
+                        <div class="spanish">Limpieza, Hormada y Cortada</div>
+                        <div class="english">Cleaning, Shaping & Trimming</div>
+                    </div>
+                    <div class="price">$45</div>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="service-section">
+                <div class="section-header">
+                    <h2 class="section-title">SERVICIO DE SOMBRERO</h2>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-description">
+                        <div class="spanish">Limpieza de Sombrero</div>
+                        <div class="english">Hat Cleaning</div>
+                    </div>
+                    <div class="price">$20</div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-description">
+                        <div class="spanish">Repintado de Sombrero</div>
+                        <div class="english">Hat Repainting</div>
+                    </div>
+                    <div class="price">$40</div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-description">
+                        <div class="spanish">Cambio de Tafilete</div>
+                        <div class="english">Sweatband Replacement</div>
+                    </div>
+                    <div class="price">$35</div>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="service-section">
+                <div class="section-header">
+                    <h2 class="section-title">ALTERACIONES DE ROPA</h2>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-description">
+                        <div class="spanish">Bastilla Regular</div>
+                        <div class="english">Regular Hem</div>
+                    </div>
+                    <div class="price">$14</div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-description">
+                        <div class="spanish">Bastilla Original</div>
+                        <div class="english">Original Hem</div>
+                    </div>
+                    <div class="price">$19</div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-description">
+                        <div class="spanish">Reducción de Talla de Pantalón</div>
+                        <div class="english">Pants Size Reduction</div>
+                    </div>
+                    <div class="price">$20 - $35</div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-description">
+                        <div class="spanish">Reducción de Talla de Camisas</div>
+                        <div class="english">Shirt Size Reduction</div>
+                    </div>
+                    <div class="price">$14 - $28</div>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="service-section">
+                <div class="section-header">
+                    <h2 class="section-title">BASTILLAS DE VESTIDOS</h2>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-description">
+                        <div class="spanish">Vestido Sencillo</div>
+                        <div class="english">Simple Dress</div>
+                    </div>
+                    <div class="price">$20</div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-description">
+                        <div class="spanish">Vestido de Fiesta</div>
+                        <div class="english">Party Dress</div>
+                    </div>
+                    <div class="price">$35 - $45</div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-description">
+                        <div class="spanish">Vestidos Cienes</div>
+                        <div class="english">Full-Length Dresses</div>
+                    </div>
+                    <div class="price">$35 - $60</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-content">
+                <p style="font-size: 1.2em; margin-bottom: 15px;"><strong>BECERRO WESTERN BOOTS</strong></p>
+                <p><strong>Propietario | Owner:</strong> Ramón</p>
+                <p><strong>Teléfono | Phone:</strong> (425) 931-7341</p>
+                <p style="margin-top: 20px;"><strong>Tiempo estimado:</strong> 3-7 días hábiles | <strong>Estimated time:</strong> 3-7 business days</p>
+                <p><strong>Forma de pago:</strong> Efectivo, tarjeta | <strong>Payment:</strong> Cash, card</p>
+            </div>
+            <div class="footer-note">
+                <p>Todos los precios están sujetos a cambios sin previo aviso</p>
+                <p>All prices are subject to change without notice</p>
+                <p><strong>★ Gracias por su preferencia | Thank you for your business ★</strong></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
